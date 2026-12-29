@@ -1,30 +1,59 @@
-# React + TypeScript + Vite
+# CyberSafe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Kiberxavfsizlikni oʻzbek tilida oʻrganish uchun veb-platforma: video darslar, qoʻllanmalar va testlar bir joyda.
 
-Currently, two official plugins are available:
+Demo: [cyber-safe-tau.vercel.app](https://cyber-safe-tau.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Imkoniyatlar
 
-## Expanding the ESLint configuration
+- **Video darslar**: mavzular boʻyicha 20 ta dars
+- **Qoʻllanmalar**: PDF kitoblarni saytning oʻzida oʻqish
+- **Testlar**: 90 dan ortiq savollik bankdan tasodifiy 25 tasi, 30 daqiqa vaqt, yakunda natija va xatolar tahlili
+- **Hisob**: email va parol, Google yoki GitHub orqali kirish (Firebase Authentication)
+- Koʻp beriladigan savollar vidjeti va tungi rejim
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Texnologiyalar
 
-- Configure the top-level `parserOptions` property like this:
+React 18, TypeScript, Vite, Tailwind CSS, Radix UI, Firebase, Zustand, React Hook Form, Zod
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+## Ishga tushirish
+
+```bash
+git clone https://github.com/Anvar4/CyberSafe.git
+cd CyberSafe
+npm install
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+Loyiha ildizida `.env` fayl yarating va Firebase Console'dagi (Project settings, Your apps) qiymatlarni yozing:
+
+```env
+VITE_API_KEY=
+VITE_AUTH_DOMAIN=
+VITE_PROJECT_ID=
+VITE_STORAGE_BUCKET=
+VITE_MESSAGING_SENDER_ID=
+VITE_APP_ID=
+```
+
+Soʻng ishga tushiring:
+
+```bash
+npm run dev
+```
+
+`npm run build` loyihani `dist/` papkasiga yigʻadi, `npm run preview` esa yigʻilgan versiyani koʻrsatadi.
+
+## Tuzilishi
+
+```text
+public/
+|- data/lesson.json    # Video darslar roʻyxati
+|- materials/          # PDF qoʻllanmalar
+src/
+|- components/         # auth, shared (testlar, navbar) va ui komponentlari
+|- data/               # Test savollari (4 ta JSON fayl)
+|- firebase/           # Firebase ulanishi
+|- pages/              # Sahifalar
+```
+
+Yangi video dars uchun `public/data/lesson.json` ni, yangi savol uchun `src/data/` dagi fayllarni tahrirlang.
